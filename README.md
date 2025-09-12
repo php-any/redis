@@ -31,6 +31,9 @@ $rdb = NewClient(Options{
     DB:       0,  // use default DB
 })
 
+
+$rdb->set("int", 1, 100)
+$rdb->set("str", "value")
 $ret = $rdb->set("key", "value", 0)
 
 echo $ret->val()

@@ -26,7 +26,7 @@ func (h *ClientSetMethod) Call(ctx data.Context) (data.GetValue, data.Control) {
 	if err != nil {
 		return nil, data.NewErrorThrow(nil, fmt.Errorf("参数转换失败: %v", err))
 	}
-	param3 := time.Duration(param3Temp)
+	param3 := time.Duration(param3Temp) * time.Second
 
 	ret0 := h.source.Set(ctx.GoContext(), param1, param2, param3)
 	if ret0.Err() != nil {
