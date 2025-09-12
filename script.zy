@@ -1,0 +1,14 @@
+namespace app
+
+use redis\NewClient
+use redis\Options
+
+$rdb = NewClient(Options{
+    Addr:     "localhost:6379",
+    Password: "", // no password set
+    DB:       0,  // use default DB
+})
+
+$ret = $rdb->set("key", "value", 0)
+
+echo $ret->val()

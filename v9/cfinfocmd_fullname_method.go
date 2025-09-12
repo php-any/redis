@@ -1,0 +1,22 @@
+package v9
+
+import (
+	"github.com/php-any/origami/data"
+	v9src "github.com/redis/go-redis/v9"
+)
+
+type CFInfoCmdFullNameMethod struct {
+	source *v9src.CFInfoCmd
+}
+
+func (h *CFInfoCmdFullNameMethod) Call(ctx data.Context) (data.GetValue, data.Control) {
+	ret0 := h.source.FullName()
+	return data.NewAnyValue(ret0), nil
+}
+
+func (h *CFInfoCmdFullNameMethod) GetName() string               { return "fullName" }
+func (h *CFInfoCmdFullNameMethod) GetModifier() data.Modifier    { return data.ModifierPublic }
+func (h *CFInfoCmdFullNameMethod) GetIsStatic() bool             { return true }
+func (h *CFInfoCmdFullNameMethod) GetParams() []data.GetValue    { return []data.GetValue{} }
+func (h *CFInfoCmdFullNameMethod) GetVariables() []data.Variable { return []data.Variable{} }
+func (h *CFInfoCmdFullNameMethod) GetReturnType() data.Types     { return data.NewBaseType("void") }

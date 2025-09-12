@@ -1,0 +1,22 @@
+package v9
+
+import (
+	"github.com/php-any/origami/data"
+	v9src "github.com/redis/go-redis/v9"
+)
+
+type StringStructMapCmdErrMethod struct {
+	source *v9src.StringStructMapCmd
+}
+
+func (h *StringStructMapCmdErrMethod) Call(ctx data.Context) (data.GetValue, data.Control) {
+	ret0 := h.source.Err()
+	return data.NewAnyValue(ret0), nil
+}
+
+func (h *StringStructMapCmdErrMethod) GetName() string               { return "err" }
+func (h *StringStructMapCmdErrMethod) GetModifier() data.Modifier    { return data.ModifierPublic }
+func (h *StringStructMapCmdErrMethod) GetIsStatic() bool             { return true }
+func (h *StringStructMapCmdErrMethod) GetParams() []data.GetValue    { return []data.GetValue{} }
+func (h *StringStructMapCmdErrMethod) GetVariables() []data.Variable { return []data.Variable{} }
+func (h *StringStructMapCmdErrMethod) GetReturnType() data.Types     { return data.NewBaseType("void") }
