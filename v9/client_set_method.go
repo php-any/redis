@@ -29,6 +29,9 @@ func (h *ClientSetMethod) Call(ctx data.Context) (data.GetValue, data.Control) {
 	param3 := time.Duration(param3Temp)
 
 	ret0 := h.source.Set(ctx.GoContext(), param1, param2, param3)
+	if ret0.Err() != nil {
+		return data.NewClassValue(NewStatusCmdClassFrom(ret0), ctx), data.NewErrorThrow(nil, ret0.Err())
+	}
 	return data.NewClassValue(NewStatusCmdClassFrom(ret0), ctx), nil
 }
 
@@ -37,9 +40,9 @@ func (h *ClientSetMethod) GetModifier() data.Modifier { return data.ModifierPubl
 func (h *ClientSetMethod) GetIsStatic() bool          { return true }
 func (h *ClientSetMethod) GetParams() []data.GetValue {
 	return []data.GetValue{
-		node.NewParameter(nil, "param1", 0, nil, nil),
+		node.NewParameter(nil, "param1", 0, nil, data.String{}),
 		node.NewParameter(nil, "param2", 1, nil, nil),
-		node.NewParameter(nil, "param3", 2, nil, nil),
+		node.NewParameter(nil, "param3", 2, data.NewIntValue(0), data.Int{}),
 	}
 }
 func (h *ClientSetMethod) GetVariables() []data.Variable {
